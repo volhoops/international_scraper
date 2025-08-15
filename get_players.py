@@ -1,18 +1,5 @@
-import pandas as pd
-import time
-
-# Importing necessary selenium components
-
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.ui import Select
-
+from common_imports import *
+from data import LEAGUE_MAP
 
 # Setting up driver for further use
 
@@ -68,12 +55,14 @@ def parse_table(driver, player_dict):
     return player_dict
 
 
-def get_players(year):
+def get_players(year, league):
     player_dict = {}
 
     driver = driver_setup()
 
     url = f"https://www.latinbasket.com/Colombia/basketball-Players.aspx?Year={year}"
+    url = f''
+
 
     driver.get(url)
 

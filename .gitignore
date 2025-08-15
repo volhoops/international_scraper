@@ -1,0 +1,8 @@
+# VS Code settings
+.vscode
+
+# Generate Requirements file
+generate_requirements.py
+
+# Pycache
+__pycache__
