@@ -22,7 +22,7 @@ LEAGUE_MAP = {
     "Georgian Superleague": {"country": "Georgia", "region": "euro"},
     "Italian Serie A League": {"country": "Italy", "region": "euro"},
     "Hungarian League": {"country": "Hungary", "region": "euro"},
-    "Israeli League": {"country": "Israel", "region": "asia-"},
+    "Israeli League": {"country": "Israel", "region": "euro"},
     "Chilean League": {"country": "Chile", "region": "latin"},
     "Ukrainian Superleague": {"country": "Ukraine", "region": "euro"},
     "Greek League": {"country": "Greece", "region": "euro"},
@@ -55,5 +55,6 @@ LEAGUE_MAP = {
     "Basketball England NBL Division 1": {"league": 'NBL D1', "country": "England", "region": "euro"},
     "Taiwanese P. League+ (PLG)": {"league": 'PLeague+', "country": "Taiwan", "region": "asia-"},
     "Azerbaijan Basketball League (ABL)": {"country": "Azerbaijan", "region": "asia-"},
-    "Indian National Basketball League (InBL PRO)": {"country": "India", "region": "asia-"}
+    "Indian National Basketball League (InBL PRO)": {"country": "India", "region": "asia-"},
+    "VTB United League": {"country": "VTB-United-League", "region": "euro"}
 }
