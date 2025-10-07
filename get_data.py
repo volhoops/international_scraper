@@ -6,14 +6,26 @@ import os
 
 # Setting up driver for further use
 
+# def driver_setup():
+#     chrome_options = Options()
+#     chrome_options.page_load_strategy = 'none'
+#     chrome_options.add_argument("--no-sandbox")
+#     chrome_options.add_argument("--disable-dev-shm-usage")
+#     service = Service(ChromeDriverManager().install())
+#     driver = webdriver.Chrome(service=service, options=chrome_options)
+
+#     return driver
+
 def driver_setup():
     chrome_options = Options()
-    chrome_options.page_load_strategy = 'none'
+    chrome_options.add_argument("--headless=new")              # consistent headless
+    chrome_options.add_argument("--window-size=1920,1080")     # ensure pagination is visible
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.page_load_strategy = 'normal'               # more predictable
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=chrome_options)
-
+    driver.set_page_load_timeout(60)
     return driver
 
 def parse_table(driver, player_dict, league, scraped_names):
