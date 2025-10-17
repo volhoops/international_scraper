@@ -1,6 +1,7 @@
 from common_imports import *
 from data import LEAGUE_MAP
 
+
 # Setting up driver for further use
 
 def driver_setup():

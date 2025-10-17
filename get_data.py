@@ -6,14 +6,26 @@ import os
 
 # Setting up driver for further use
 
+# def driver_setup():
+#     chrome_options = Options()
+#     chrome_options.page_load_strategy = 'none'
+#     chrome_options.add_argument("--no-sandbox")
+#     chrome_options.add_argument("--disable-dev-shm-usage")
+#     service = Service(ChromeDriverManager().install())
+#     driver = webdriver.Chrome(service=service, options=chrome_options)
+
+#     return driver
+
 def driver_setup():
     chrome_options = Options()
-    chrome_options.page_load_strategy = 'none'
+    chrome_options.add_argument("--headless=new")              # consistent headless
+    chrome_options.add_argument("--window-size=1920,1080")     # ensure pagination is visible
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.page_load_strategy = 'normal'               # more predictable
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=chrome_options)
-
+    driver.set_page_load_timeout(60)
     return driver
 
 def parse_table(driver, player_dict, league, scraped_names):
@@ -42,26 +54,6 @@ def parse_table(driver, player_dict, league, scraped_names):
             player_name = a.text
         except AttributeError:
             continue
-
-        # team_name = tds[1].text
-        # league = tds[2].text
-        # nationality = tds[3].text
-        # age = tds[4].text
-        # height = tds[5].text
-        # pos = tds[6].text
-
-        # player_dict[player_name] = {
-        #     "player_name": player_name,
-        #     "intl_league": f'{league.replace(" ", "_")}',
-        #     "team_name": team_name,
-        #     "league": league,
-        #     "nationality": nationality,
-        #     "age": age,
-        #     "height_cm": height,
-        #     "pos": pos,
-        # }
-
-        # print(f'{player_name} scraped')
 
         # collect all column values for this row
         columns = [td.text.strip() for td in tds]
@@ -173,10 +165,11 @@ if __name__ == '__main__':
     # Using argument parser
     parser = argparse.ArgumentParser()
     parser.add_argument("--year", type=int, help="Enter year")
-    parser.add_argument("--output_csv", type=bool, default="False", help="Enter whether output csv is necessary")
+    parser.add_argument("--output_csv", action="store_true", help="Enter whether output csv is necessary")
     args = parser.parse_args()
     
     output_csv = str(args.output_csv) == "True"
+    print(output_csv)
 
     # league df list
     league_dfs = []
@@ -201,6 +194,7 @@ if __name__ == '__main__':
 
         player_df = pd.DataFrame.from_dict(player_dict, orient='index')
         player_df.reset_index(drop=True, inplace=True)
+        league_dfs.append(player_df)
 
         # Makes output dir if it does not exist
         os.makedirs("output", exist_ok=True)
